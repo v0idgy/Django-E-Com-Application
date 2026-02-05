@@ -1,0 +1,66 @@
+{% extends "store/base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="muted">Curated essentials for modern living</p>
+        <h1>Shop smart, stay ahead.</h1>
+        <p class="muted">Discover products across electronics, apparel, and home — all in one clean, fast experience.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">Shop now</a>
+            <a class="btn btn-outline" href="{% url 'store:cart' %}">View cart</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h2>Designed for speed</h2>
+        <p class="muted">Instant updates, secure checkout, and inventory-aware ordering.</p>
+        <div class="stack" style="margin-top: 18px;">
+            <div class="summary-row"><span>Active categories</span><span>{{ categories|length }}</span></div>
+            <div class="summary-row"><span>Fast checkout</span><span>Under 60s</span></div>
+            <div class="summary-row"><span>Support</span><span>24/7</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="pill-group">
+    <a class="pill" href="{% url 'store:product_list' %}">All</a>
+    {% for category in categories %}
+        <a class="pill" href="{% url 'store:category_products' category.slug %}">{{ category.name }}</a>
+    {% endfor %}
+</div>
+
+<section id="catalog" class="grid">
+    {% for product in products %}
+        <div class="card product-card">
+            <div>
+                <p class="muted">{{ product.category.name }}</p>
+                <h3>{{ product.name }}</h3>
+            </div>
+            <p class="muted">{{ product.description|truncatewords:18 }}</p>
+            <div class="product-meta">
+                <span class="price">$ {{ product.price }}</span>
+                <a class="btn btn-primary" href="{% url 'store:product_detail' product.slug %}">View</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="card empty-state">
+            <h3>No products available.</h3>
+            <p class="muted">Check back soon for new arrivals.</p>
+        </div>
+    {% endfor %}
+</section>
+
+{% if is_paginated %}
+    <div style="margin-top: 24px; display: flex; gap: 12px; align-items: center;">
+        {% if page_obj.has_previous %}
+            <a class="btn btn-ghost" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span class="muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="btn btn-ghost" href="?page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

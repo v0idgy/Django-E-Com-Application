@@ -1,0 +1,52 @@
+{% extends "store/base.html" %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<h1>Your Cart</h1>
+
+{% if cart.items.all %}
+    <section class="cart-layout">
+        <div class="stack">
+            {% for item in cart.items.all %}
+                <div class="card cart-item">
+                    <div class="cart-item-header">
+                        <div>
+                            <p class="muted">{{ item.product.category.name }}</p>
+                            <h3>{{ item.product.name }}</h3>
+                            <p class="muted">$ {{ item.unit_price }} per item</p>
+                        </div>
+                        <div>
+                            <p class="muted">Quantity</p>
+                            <div class="price">{{ item.quantity }}</div>
+                        </div>
+                        <div>
+                            <p class="muted">Line total</p>
+                            <div class="price">$ {{ item.line_total }}</div>
+                        </div>
+                    </div>
+                    <form method="post" action="{% url 'store:remove_from_cart' item.product.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-ghost" type="submit">Remove</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        <aside class="card summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span>$ {{ cart.subtotal }}</span></div>
+            <div class="summary-row"><span>Items</span><span>{{ cart.total_items }}</span></div>
+            <form method="post" action="{% url 'store:checkout' %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Proceed to Checkout</button>
+            </form>
+        </aside>
+    </section>
+{% else %}
+    <div class="card empty-state">
+        <h3>Your cart is empty.</h3>
+        <p class="muted">Browse the catalog to add your first item.</p>
+        <a class="btn btn-primary" href="{% url 'store:product_list' %}">Browse products</a>
+    </div>
+{% endif %}
+{% endblock %}

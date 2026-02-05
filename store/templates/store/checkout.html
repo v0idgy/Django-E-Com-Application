@@ -1,0 +1,48 @@
+{% extends "store/base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+{% if cart.items.all %}
+    <section class="cart-layout">
+        <div class="stack">
+            {% for item in cart.items.all %}
+                <div class="card cart-item">
+                    <div class="cart-item-header">
+                        <div>
+                            <p class="muted">{{ item.product.category.name }}</p>
+                            <h3>{{ item.product.name }}</h3>
+                            <p class="muted">$ {{ item.unit_price }} per item</p>
+                        </div>
+                        <div>
+                            <p class="muted">Quantity</p>
+                            <div class="price">{{ item.quantity }}</div>
+                        </div>
+                        <div>
+                            <p class="muted">Line total</p>
+                            <div class="price">$ {{ item.line_total }}</div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <aside class="card summary">
+            <h3>Payment Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span>$ {{ cart.subtotal }}</span></div>
+            <div class="summary-row"><span>Estimated tax</span><span>Calculated at checkout</span></div>
+            <form method="post" action="{% url 'store:checkout' %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Confirm Order</button>
+            </form>
+        </aside>
+    </section>
+{% else %}
+    <div class="card empty-state">
+        <h3>Your cart is empty.</h3>
+        <p class="muted">Add products to proceed to checkout.</p>
+        <a class="btn btn-primary" href="{% url 'store:product_list' %}">Browse products</a>
+    </div>
+{% endif %}
+{% endblock %}

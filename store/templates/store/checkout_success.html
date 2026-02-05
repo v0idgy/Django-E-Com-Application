@@ -1,0 +1,14 @@
+{% extends "store/base.html" %}
+
+{% block title %}Order Placed{% endblock %}
+
+{% block content %}
+<div class="card empty-state" style="max-width: 560px; margin: 0 auto;">
+    <h1>Thank you for your order!</h1>
+    <p class="muted">We have received your order and will send updates shortly.</p>
+    <div class="pill-group" style="justify-content: center;">
+        <span class="pill">Order ID: {{ order_id }}</span>
+    </div>
+    <a class="btn btn-primary" href="{% url 'store:product_list' %}">Continue Shopping</a>
+</div>
+{% endblock %}
